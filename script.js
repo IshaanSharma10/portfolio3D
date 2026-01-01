@@ -433,21 +433,92 @@ projectCards.forEach((card, index) => {
     });
 });
 
-// Social Icons Animation
-const socialIcons = document.querySelectorAll('.social-icon-link');
-socialIcons.forEach((icon, index) => {
-    gsap.from(icon, {
+// Contact Section Animation
+gsap.from('.contact-badge', {
+    scrollTrigger: {
+        trigger: '.contact-wrapper',
+        start: 'top 80%'
+    },
+    opacity: 0,
+    y: 20,
+    duration: 0.6,
+    ease: 'power3.out'
+});
+
+gsap.from('.contact-title', {
+    scrollTrigger: {
+        trigger: '.contact-wrapper',
+        start: 'top 80%'
+    },
+    opacity: 0,
+    y: 30,
+    duration: 0.8,
+    delay: 0.2,
+    ease: 'power3.out'
+});
+
+gsap.from('.contact-description', {
+    scrollTrigger: {
+        trigger: '.contact-wrapper',
+        start: 'top 80%'
+    },
+    opacity: 0,
+    y: 20,
+    duration: 0.6,
+    delay: 0.3,
+    ease: 'power3.out'
+});
+
+const infoCards = document.querySelectorAll('.info-card');
+infoCards.forEach((card, index) => {
+    gsap.from(card, {
         scrollTrigger: {
-            trigger: icon,
+            trigger: card,
             start: 'top 90%'
         },
         opacity: 0,
-        y: 30,
-        scale: 0.8,
+        x: -30,
         duration: 0.6,
-        delay: index * 0.1,
-        ease: 'back.out(1.7)'
+        delay: index * 0.15,
+        ease: 'power3.out'
     });
+});
+
+gsap.from('.contact-card-main', {
+    scrollTrigger: {
+        trigger: '.contact-card-main',
+        start: 'top 85%'
+    },
+    opacity: 0,
+    x: 50,
+    duration: 1,
+    ease: 'power3.out'
+});
+
+const socialLinkCards = document.querySelectorAll('.social-link-card');
+socialLinkCards.forEach((card, index) => {
+    gsap.from(card, {
+        scrollTrigger: {
+            trigger: '.contact-card-main',
+            start: 'top 80%'
+        },
+        opacity: 0,
+        x: 30,
+        duration: 0.6,
+        delay: 0.4 + (index * 0.15),
+        ease: 'power3.out'
+    });
+});
+
+gsap.from('.contact-cta', {
+    scrollTrigger: {
+        trigger: '.contact-cta',
+        start: 'top 90%'
+    },
+    opacity: 0,
+    y: 30,
+    duration: 0.8,
+    ease: 'power3.out'
 });
 
 // Scroll-based Camera Movement
